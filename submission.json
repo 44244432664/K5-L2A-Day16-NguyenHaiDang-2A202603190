@@ -1,22 +1,22 @@
-﻿{
-    "schema":  "day16-codex-v1",
-    "group_id":  "NHOM42",
-    "track":  "A",
-    "status":  "draft",
-    "protocol":  {
-                     "pool":  "open-images-v7-validation-133-seed1616",
-                     "evaluation_unit":  "image",
-                     "baseline":  {
-                                      "name":  "Random sample",
-                                      "seed":  1616
-                                  },
-                     "proposed":  {
-                                      "name":  "SSDLite sub-threshold small-person proposal ranking",
-                                      "seed":  null
-                                  },
-                     "split_rule":  "70 dev images are for method development only; candidate pool is 133 non-overlapping validation thumbnails sampled from metadata with seed 1616. Do not use pool box labels for ranking; save both selected ID lists before opening ground truth.",
-                     "verification_rule":  "Torchvision ssdlite320_mobilenet_v3_large COCO_V1; Person class 1. Accept detection at confidence \u003e= 0.30 and IoU \u003e= 0.50 against Open Images Person boxes. Apply metadata Rotation to image and boxes before measuring.",
-                     "k":  10,
-                     "target_failure":  "An image has a target failure if at least one Open Images Person GT box (IsGroupOf=0, IsDepiction=0) has height \u003c32 px in the oriented thumbnail and no matched Person detection at confidence \u003e=0.30, IoU \u003e=0.50."
-                 }
+{
+  "schema": "day16-codex-v1",
+  "group_id": "NHOM42",
+  "track": "A",
+  "status": "partial",
+  "protocol": {
+    "pool": "open-images-v7-validation-113-active-seed1616",
+    "evaluation_unit": "image",
+    "baseline": {
+      "name": "Chọn ảnh ngẫu nhiên",
+      "seed": 1616
+    },
+    "proposed": {
+      "name": "Xếp hạng ảnh theo điểm dự đoán dưới ngưỡng của SSDLite đối với người nhỏ",
+      "seed": null
+    },
+    "split_rule": "Dùng riêng 57 ảnh dev để phát triển phương pháp. Kho ứng viên gồm 113 ảnh sau khi lấy mẫu từ siêu dữ liệu của tập validation với seed 1616, kiểm tra hướng ảnh và rà quyền trên Flickr. Loại ảnh thiếu thông tin hướng hoặc chưa xác nhận được giấy phép CC BY. Thumbnail Flickr đã đúng hướng. Với Rotation=270, chỉ xoay tọa độ khung nhãn gốc. Xếp hạng ảnh trong kho ứng viên mà không dùng nhãn và khóa hai danh sách ID trước khi mở nhãn để đối chiếu.",
+    "verification_rule": "Dùng mô hình ssdlite320_mobilenet_v3_large của Torchvision với trọng số COCO_V1. Lớp người có ID 1. Đưa khung nhãn Person của Open Images về hệ tọa độ của thumbnail Flickr đã đúng hướng trước khi đo. Ghép dự đoán người có độ tin cậy ≥ 0,30 với khung nhãn khi IoU ≥ 0,50.",
+    "k": 10,
+    "target_failure": "Một ảnh có lỗi mục tiêu nếu có ít nhất một khung nhãn Person của Open Images thỏa IsGroupOf=0 và IsDepiction=0, cao dưới 32 px trên thumbnail đã đúng hướng, mà mô hình bỏ sót theo quy tắc xác minh."
+  }
 }
