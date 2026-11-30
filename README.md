@@ -63,14 +63,14 @@ Một khung dự đoán nhỏ có điểm gần ngưỡng vẫn có thể xuất
 
 ## Demo và đóng góp
 
-Bước demo đã chạy thử: tính lại điểm cho ba ảnh đi kèm và đối chiếu với CP3. Ca để giải thích là ảnh hạng 10 của nhóm: điểm 0,084254 giúp ảnh lọt vào danh sách, nhưng cả 10 hộp người có nhãn đều cao từ 32 px trở lên.
+Bước demo đã chạy thử: tính lại điểm cho ba ảnh đi kèm và đối chiếu với CP3. Ca để giải thích là ảnh hạng 10 của nhóm: điểm 0,084254 giúp ảnh lọt vào danh sách, nhưng cả 10 hộp người có nhãn đều cao từ 32 px trở lên. Demo minh họa khả năng ưu tiên ảnh để kiểm tra, không phải mức tăng recall của detector.
 
-Nhóm sẽ bổ sung tên, phần việc thực tế của từng thành viên và tình trạng trình bày.
+Đóng góp dưới đây được tổng hợp theo phân công của nhóm và các đầu ra hiện có. Repo ghi nhận đã chạy thử demo; chưa có xác nhận về buổi trình bày.
 
 | Thành viên | Phần việc và minh chứng |
 |---|---|
-| | |
-| | |
-| | |
-| | |
-| | |
+| Nguyễn Hải Đăng | Phối hợp xây dựng phương pháp và baseline: xếp hạng ảnh, chọn ngẫu nhiên cùng ngân sách `K=10`, khóa danh sách ID. Minh chứng: [danh sách đã khóa](evidence/selected.csv). |
+| Cao Quang Linh | Chạy detector trên dev/pool, phối hợp xếp hạng và chọn baseline; viết mã xác minh `verify_pool.py`. Minh chứng: [mã chạy dev](run_dev.py), [mã chạy pool và demo](run_pool.py), [mã xác minh](verify_pool.py), [điểm toàn pool](evidence/pool_scores.csv). |
+| Đặng Quốc Thái | Đề xuất ý tưởng xác minh và kiểm tra đầu ra của `verify_pool.py`; phụ trách đánh giá, báo cáo và demo: đối chiếu nhãn sau khi khóa, tính tỷ lệ, chuẩn bị ảnh minh họa và phân tích ca sai. Minh chứng: [kết quả từng ảnh](evidence/verification.csv) và phần phân tích lỗi ở trên. |
+| Đặng Minh Quân | Phụ trách protocol/nghiên cứu: định nghĩa lỗi, ngưỡng, giả thuyết và tài liệu tham khảo. Minh chứng: [protocol](protocol.md), [tổng hợp thí nghiệm](submission.json). |
+| Nguyễn Tuấn Hưng | Phụ trách dữ liệu/quyền: rà nguồn, giấy phép, ghi công và ảnh minh họa được phép chia sẻ. Minh chứng: [manifest dữ liệu](data_manifest.csv) và ghi công ba ảnh ở trên. |
