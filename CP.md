@@ -8,17 +8,17 @@
 
 ## Tình hình hiện tại
 
-| Hạng mục | Trạng thái | Ghi chú |
-|---|---|---|
-| Chọn đề A | ✅ Xong | Khai thác ảnh có người nhỏ bị bỏ sót. |
-| Tập dev | ✅ Đã tải | 70 thumbnail; được chọn theo nhãn người nhỏ nên chỉ dùng phát triển phương pháp/ảnh mẫu. |
-| Kho ứng viên | ✅ Đã tải | 133 thumbnail từ validation, rút ngẫu nhiên theo seed `1616`; không dùng bbox để chọn ID. |
-| Ghi nguồn | 🟡 Cần rà | Manifest có URL, tác giả, tiêu đề, license; quyền chia sẻ còn `review`. |
-| Định nghĩa lỗi và ngưỡng | ⬜ Chưa chốt | Nhóm cần ghi chiều cao người nhỏ, confidence, IoU và cách xác định bỏ sót. |
-| Mô hình và chạy dự đoán | ⬜ Chưa làm | Chạy cùng một detector trên 133 ảnh pool. |
-| Chốt danh sách 2 phương pháp | ⬜ Chưa làm | Chọn cùng `K` ảnh; lưu ID trước khi mở nhãn pool. |
-| Đối chiếu ground truth | 🔒 Đang giữ | Chỉ mở sau khi khóa danh sách chọn của phương pháp nhóm và baseline. |
-| Kết quả/ảnh minh họa/báo cáo | ⬜ Chưa làm | Cần số đếm, mẫu số, chênh điểm phần trăm, ít nhất 3 ảnh, lỗi và giới hạn. |
+| Hạng mục                     | Trạng thái   | Ghi chú                                                                                   |
+| ---------------------------- | ------------ | ----------------------------------------------------------------------------------------- |
+| Chọn đề A                    | ✅ Xong      | Khai thác ảnh có người nhỏ bị bỏ sót.                                                     |
+| Tập dev                      | ✅ Đã tải    | 70 thumbnail; được chọn theo nhãn người nhỏ nên chỉ dùng phát triển phương pháp/ảnh mẫu.  |
+| Kho ứng viên                 | ✅ Đã tải    | 133 thumbnail từ validation, rút ngẫu nhiên theo seed `1616`; không dùng bbox để chọn ID. |
+| Ghi nguồn                    | 🟡 Cần rà    | Manifest có URL, tác giả, tiêu đề, license; quyền chia sẻ còn `review`.                   |
+| Định nghĩa lỗi và ngưỡng     | ⬜ Chưa chốt | Nhóm cần ghi chiều cao người nhỏ, confidence, IoU và cách xác định bỏ sót.                |
+| Mô hình và chạy dự đoán      | ⬜ Chưa làm  | Chạy cùng một detector trên 133 ảnh pool.                                                 |
+| Chốt danh sách 2 phương pháp | ⬜ Chưa làm  | Chọn cùng `K` ảnh; lưu ID trước khi mở nhãn pool.                                         |
+| Đối chiếu ground truth       | 🔒 Đang giữ  | Chỉ mở sau khi khóa danh sách chọn của phương pháp nhóm và baseline.                      |
+| Kết quả/ảnh minh họa/báo cáo | ⬜ Chưa làm  | Cần số đếm, mẫu số, chênh điểm phần trăm, ít nhất 3 ảnh, lỗi và giới hạn.                 |
 
 ## Vị trí dữ liệu
 
@@ -84,27 +84,21 @@
 
 ## Phân công nhóm 5 người
 
-| Thành viên | Vai trò | Đầu ra chính |
-|---|---|---|
-| Người 1 | Protocol/nghiên cứu | Định nghĩa lỗi, ngưỡng, giả thuyết, tài liệu tham khảo. |
-| Người 2 | Dữ liệu/quyền | Rà manifest, landing page, attribution và ảnh minh họa được phép. |
-| Người 3 | Detector | Chạy dự đoán trên dev/pool, lưu confidence và bounding boxes. |
-| Người 4 | Phương pháp + baseline | Xếp hạng đề xuất, chọn ngẫu nhiên cùng `K`, khóa danh sách ID. |
-| Người 5 | Đánh giá/báo cáo/demo | Đối chiếu sau khi khóa, tính tỷ lệ, làm hình và hoàn thiện báo cáo. |
+| Thành viên | Vai trò                | Đầu ra chính                                                        |
+| ---------- | ---------------------- | ------------------------------------------------------------------- |
+| Người 1    | Protocol/nghiên cứu    | Định nghĩa lỗi, ngưỡng, giả thuyết, tài liệu tham khảo.             |
+| Người 2    | Dữ liệu/quyền          | Rà manifest, landing page, attribution và ảnh minh họa được phép.   |
+| Người 3    | Detector               | Chạy dự đoán trên dev/pool, lưu confidence và bounding boxes.       |
+| Người 4    | Phương pháp + baseline | Xếp hạng đề xuất, chọn ngẫu nhiên cùng `K`, khóa danh sách ID.      |
+| Người 5    | Đánh giá/báo cáo/demo  | Đối chiếu sau khi khóa, tính tỷ lệ, làm hình và hoàn thiện báo cáo. |
 
 ## Lịch thực hành 120 phút
 
-| Phút | Checkpoint | Kết quả cần có |
-|---|---|---|
-| 00–15 | CP0 | Protocol, giả thuyết, `K`, ngưỡng và phân vai. |
-| 15–35 | CP1 | Rà nguồn/giấy phép, xác nhận tập dev và pool. |
-| 35–75 | CP2–CP3 | Chạy detector, phương pháp đề xuất, baseline và khóa ID. |
-| 75–100 | CP4 | Mở nhãn, tính kết quả, kiểm tra ảnh và lỗi. |
-| 100–110 | CP5 | Hoàn thiện README, manifest, CSV và lệnh chạy. |
-| 110–120 | Demo | Trình bày kết quả và giải thích một ca sai. |
-
-## Nhật ký cập nhật
-
-| Thời điểm | Người cập nhật | Thay đổi / quyết định | Bằng chứng |
-|---|---|---|---|
-| 2026-11-30 | Codex | Tải 70 ảnh dev và 133 ảnh pool; ghi manifest; tách nhãn gốc vào `ground_truth_holdout/`. | `open_images_v7/` |
+| Phút    | Checkpoint | Kết quả cần có                                           |
+| ------- | ---------- | -------------------------------------------------------- |
+| 00–15   | CP0        | Protocol, giả thuyết, `K`, ngưỡng và phân vai.           |
+| 15–35   | CP1        | Rà nguồn/giấy phép, xác nhận tập dev và pool.            |
+| 35–75   | CP2–CP3    | Chạy detector, phương pháp đề xuất, baseline và khóa ID. |
+| 75–100  | CP4        | Mở nhãn, tính kết quả, kiểm tra ảnh và lỗi.              |
+| 100–110 | CP5        | Hoàn thiện README, manifest, CSV và lệnh chạy.           |
+| 110–120 | Demo       | Trình bày kết quả và giải thích một ca sai.              |
