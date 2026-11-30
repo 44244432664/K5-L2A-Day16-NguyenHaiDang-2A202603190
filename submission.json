@@ -2,7 +2,8 @@
   "schema": "day16-codex-v1",
   "group_id": "NHOM42",
   "track": "A",
-  "status": "partial",
+  "status": "complete",
+  "submitted_at": "2026-11-30",
   "protocol": {
     "pool": "open-images-v7-validation-113-active-seed1616",
     "evaluation_unit": "image",
@@ -11,12 +12,104 @@
       "seed": 1616
     },
     "proposed": {
-      "name": "Xếp hạng ảnh theo điểm dự đoán dưới ngưỡng của SSDLite đối với người nhỏ",
+      "name": "Xếp hạng ảnh theo điểm dự đoán người nhỏ dưới ngưỡng của SSDLite đối với người nhỏ",
       "seed": null
     },
     "split_rule": "Dùng riêng 57 ảnh dev để phát triển phương pháp. Kho ứng viên gồm 113 ảnh sau khi lấy mẫu từ siêu dữ liệu của tập validation với seed 1616, kiểm tra hướng ảnh và rà quyền trên Flickr. Loại ảnh thiếu thông tin hướng hoặc chưa xác nhận được giấy phép CC BY. Thumbnail Flickr đã đúng hướng. Với Rotation=270, chỉ xoay tọa độ khung nhãn gốc. Xếp hạng ảnh trong kho ứng viên mà không dùng nhãn và khóa hai danh sách ID trước khi mở nhãn để đối chiếu.",
     "verification_rule": "Dùng mô hình ssdlite320_mobilenet_v3_large của Torchvision với trọng số COCO_V1. Lớp người có ID 1. Đưa khung nhãn Person của Open Images về hệ tọa độ của thumbnail Flickr đã đúng hướng trước khi đo. Ghép dự đoán người có độ tin cậy ≥ 0,30 với khung nhãn khi IoU ≥ 0,50.",
     "k": 10,
     "target_failure": "Một ảnh có lỗi mục tiêu nếu có ít nhất một khung nhãn Person của Open Images thỏa IsGroupOf=0 và IsDepiction=0, cao dưới 32 px trên thumbnail đã đúng hướng, mà mô hình bỏ sót theo quy tắc xác minh."
+  },
+  "data": {
+    "source": "Open Images V7 validation, tải bằng Thumbnail300KURL, nhãn khung validation-annotations-bbox.csv",
+    "downloaded_images": 203,
+    "dev_images": 57,
+    "pool_images": 113,
+    "excluded_images": 33,
+    "exclusion_reasons": {
+      "missing_orientation": 19,
+      "rights_not_cc_by_or_page_unreachable": 14
+    },
+    "dev_pool_overlap": 0,
+    "manifest": "data_manifest.csv",
+    "dev_ids": "dataset/dev_image_ids.txt",
+    "pool_ids": "dataset/pool_image_ids.txt"
+  },
+  "selection": {
+    "k_per_method": 10,
+    "baseline_seed": 1616,
+    "locked_before_labels_opened": true,
+    "lock_columns": "method,rank,sample_id",
+    "locked_sha256": "853ee22ccb245a10cb754b739bb46e0c63e7474bf8df8644ef458f1ab462f3a5",
+    "file": "evidence/selected.csv",
+    "overlap_between_methods": 2
+  },
+  "results": {
+    "metric": "Số ảnh có ít nhất một người nhỏ bị bỏ sót trên K ảnh đã chọn",
+    "baseline": {
+      "verified_images": 1,
+      "selected_images": 10,
+      "rate": 0.1
+    },
+    "proposed": {
+      "verified_images": 2,
+      "selected_images": 10,
+      "rate": 0.2
+    },
+    "difference_percentage_points": 10.0,
+    "verified_distinct_images": 18,
+    "verified_ids_by_method": {
+      "baseline": [
+        "oi-465cc20ecb9331de"
+      ],
+      "proposed": [
+        "oi-a8852b93fac788d4",
+        "oi-24f18e4e6f22420c"
+      ]
+    },
+    "false_positive_example": "oi-8af0b106463da353",
+    "per_image_evidence": "evidence/verification.csv",
+    "summary_table": "README.md",
+    "claim": "Kết quả chỉ đo khả năng ưu tiên ảnh để kiểm tra/gán nhãn. Không phải mức tăng recall sau khi huấn luyện hoặc đánh giá một mô hình mới."
+  },
+  "demo": {
+    "command": "py -3.11 -m venv .venv; .\\.venv\\Scripts\\python.exe -m pip install torch==2.9.0 torchvision==0.24.0 --index-url https://download.pytorch.org/whl/cpu; .\\.venv\\Scripts\\python.exe -B run_pool.py --demo",
+    "checked_ids": [
+      "oi-a8852b93fac788d4",
+      "oi-465cc20ecb9331de",
+      "oi-8af0b106463da353"
+    ],
+    "scores_match_cp3": true,
+    "tolerance": 0.000001
+  },
+  "artifacts": [
+    "README.md",
+    "protocol.md",
+    "CP.md",
+    "data_manifest.csv",
+    "submission.json",
+    "run_dev.py",
+    "run_pool.py",
+    "verify_pool.py",
+    "evidence/selected.csv",
+    "evidence/verification.csv",
+    "evidence/pool_scores.csv",
+    "evidence/dev_results.csv",
+    "evidence/a8852b93fac788d4.jpg",
+    "evidence/465cc20ecb9331de.jpg",
+    "evidence/8af0b106463da353.jpg"
+  ],
+  "limitations": [
+    "Trọng số COCO_V1 được đánh giá trên COCO, còn ảnh và nhãn ở đây từ Open Images nên phân phối có thể khác.",
+    "Heuristic không tìm được ca bỏ sót khi detector không sinh proposal người nhỏ có độ tin cậy từ 0,05 đến dưới 0,30.",
+    "Pool chỉ 113 ảnh; một ảnh làm thay đổi tỷ lệ 10 điểm phần trăm, nên kết quả là bằng chứng khái niệm, không đại diện hiệu năng ngoài thực tế.",
+    "Kết quả phụ thuộc vào các khung Person được gán nhãn trong Open Images; nhãn thiếu có thể bị tính là bỏ sót.",
+    "Chưa xác định được nhóm cảnh độc lập để kiểm tra độ ổn định."
+  ],
+  "rights": {
+    "images": "CC BY 2.0, đối chiếu trên trang Flickr của từng ảnh; xem data_manifest.csv",
+    "labels": "Open Images V7 box annotations của Google LLC, CC BY 4.0",
+    "weights": "Torchvision COCO_V1, xem điều khoản trọng số huấn luyện sẵn",
+    "illustrations": "3 ảnh minh họa đã ghi tiêu đề, tác giả, link nguồn, giấy phép và chỉnh sửa thực tế trong README.md"
   }
 }
