@@ -1,4 +1,16 @@
-data/
-open_images_v7
-dataset/
-CP.md
+# Ignore every unspecified file and directory, including future local artifacts.
+*
+
+# Keep the ignore policy and the submission files explicitly named in README.md.
+!/.gitignore
+!/README.md
+!/submission.json
+!/data_manifest.csv
+!/evidence/
+!/evidence/selected.csv
+
+# README also requires at least three illustrations using shareable material.
+# Add exact allowlist entries for final, rights-cleared evidence when prepared.
+# No local images or CP1 trial outputs are approved for submission yet.
+
+# Ignore rules do not remove already tracked files from Git's index.
