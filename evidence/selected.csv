@@ -1,1 +1,21 @@
 method,rank,sample_id,verified,reference
+baseline,1,oi-29734a5c0e12d930,false,"validation-annotations-bbox.csv: Không tồn tại ImageID=29734a5c0e12d930; images_pool/29734a5c0e12d930.jpg: kiểm tra ảnh, không thấy người"
+baseline,2,oi-4be61b8378af93e8,false,"validation-annotations-bbox.csv: ImageID=4be61b8378af93e8; images_pool/4be61b8378af93e8.jpg: kiểm tra ảnh, không thấy người"
+baseline,3,oi-1ce41915d7b51318,false,"validation-annotations-bbox.csv: ImageID=1ce41915d7b51318; images_pool/1ce41915d7b51318.jpg: kiểm tra ảnh, không thấy người"
+baseline,4,oi-1cc0763f8f864f06,false,pool_evaluation.csv: image_id=1cc0763f8f864f06; no eligible small Person GT boxes
+baseline,5,oi-bbe2fdc33141fa24,false,pool_evaluation.csv: image_id=bbe2fdc33141fa24; no eligible small Person GT boxes
+baseline,6,oi-892a2da672365b31,false,pool_evaluation.csv: image_id=892a2da672365b31; no eligible small Person GT boxes
+baseline,7,oi-579b7db14922fee5,false,pool_evaluation.csv: image_id=579b7db14922fee5; no eligible small Person GT boxes
+baseline,8,oi-015df6d042b9e6f2,false,pool_evaluation.csv: image_id=015df6d042b9e6f2; no eligible small Person GT boxes
+baseline,9,oi-e8896aa5749a1472,false,pool_evaluation.csv: image_id=e8896aa5749a1472; no eligible small Person GT boxes
+baseline,10,oi-65b3916a657492ed,false,pool_evaluation.csv: image_id=65b3916a657492ed; no eligible small Person GT boxes
+proposed,1,oi-7dabec4c7879f868,false,pool_evaluation.csv: image_id=7dabec4c7879f868; no eligible small Person GT boxes
+proposed,2,oi-e45b0a85a4cdb79c,false,pool_evaluation.csv: image_id=e45b0a85a4cdb79c; no eligible small Person GT boxes
+proposed,3,oi-445dc8a5a7a7a533,false,pool_evaluation.csv: image_id=445dc8a5a7a7a533; no eligible small Person GT boxes
+proposed,4,oi-a8852b93fac788d4,true,pool_gt_matches.csv: image_id=a8852b93fac788d4; missed_gt_indices=1;2;3;4
+proposed,5,oi-59543ec1a08c8966,false,pool_evaluation.csv: image_id=59543ec1a08c8966; no eligible small Person GT boxes
+proposed,6,oi-24f18e4e6f22420c,true,pool_gt_matches.csv: image_id=24f18e4e6f22420c; missed_gt_indices=1
+proposed,7,oi-c5620a1e9f77fe81,false,pool_evaluation.csv: image_id=c5620a1e9f77fe81; no eligible small Person GT boxes
+proposed,8,oi-6be5b825d7a638d6,false,pool_evaluation.csv: image_id=6be5b825d7a638d6; no eligible small Person GT boxes
+proposed,9,oi-d5c99afa4bb612c3,false,pool_evaluation.csv: image_id=d5c99afa4bb612c3; no eligible small Person GT boxes
+proposed,10,oi-48fbe1a3076cdfa0,false,pool_evaluation.csv: image_id=48fbe1a3076cdfa0; no eligible small Person GT boxes
